@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
     <head>
         <title>Jojo's World | About Me</title>
         <meta 
@@ -31,6 +31,7 @@
     </head>
 
     <body>
+        <a class="skipLink" href="#main-content">Skip to main content</a>
 
         <nav>
             <h1>
@@ -38,10 +39,13 @@
             </h1>
             <div class="navLinks">
                 <a href="index.html">Home</a>
-                <a class="active" href="aboutMe.html">About Me</a>
+                <a class="active" href="aboutMe.html" aria-current="page">About Me</a>
                 <a href="portfolioPage.html">Portfolio</a>
+                <a href="resume.html">Resume</a>
             </div>
         </nav>
+
+        <main id="main-content" tabindex="-1">
 
         <section class="aboutWelcome">
             <img 
@@ -157,6 +161,8 @@
             </div>
         </section>
 
+        </main>
+
         <footer>
             <div class="border">
                 <img
@@ -167,7 +173,7 @@
                 Jojo's World
             </h3>
             <p>
-                © 2026 Joselina Ferguson
+                &copy; 2026 Joselina
             </p>
         </footer>
 

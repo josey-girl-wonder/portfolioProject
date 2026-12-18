@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
     <head>
-        <title>Jojo's World | Project 2</title>
+        <title>Jojo's World | Crazy Difficult Guessing Game 3000</title>
         <meta 
             name="viewport" 
             content="width=device-width, initial-scale=1.0">
@@ -31,6 +31,7 @@
     </head>
 
     <body>
+        <a class="skipLink" href="#main-content">Skip to main content</a>
 
         <nav>
             <h1>
@@ -40,10 +41,41 @@
                 <a href="index.html">Home</a>
                 <a href="aboutMe.html">About Me</a>
                 <a href="portfolioPage.html">Portfolio</a>
+                <a href="resume.html">Resume</a>
             </div>
         </nav>
 
-        <h3>Project 2</h3>
+        <main id="main-content" tabindex="-1" class="resumePage infographicPage">
+            <h2 class="resumeTitle">Crazy Difficult Guessing Game 3000</h2>
+            <section class="resumeFrame guessingGame" id="guessingGame" aria-labelledby="game-title">
+                <h3 id="game-title">Play the Browser Version</h3>
+                <p class="gameIntro">This was my final project in my first ever coding class. Here is a JavaScript version you can play! Check out the original Java source code below.</p>
+                <div class="gameBoard gameTranscript" role="log" aria-label="Game dialogue" tabindex="0" data-window>
+                    <pre data-log></pre>
+                </div>
+                <div class="gameChoices" data-choices role="group" aria-label="Are you sure you still want to play?">
+                    <button type="button" class="gameStart" data-yes disabled>Yes</button>
+                    <button type="button" class="gameStart" data-no disabled>No</button>
+                    <button type="button" class="gameStart" data-scared disabled>I'm scared</button>
+                </div>
+                <button type="button" class="gameStart" data-start hidden disabled>Continue</button>
+                <form class="gameControls" hidden>
+                    <label for="guess-letter">Your guess</label>
+                    <input id="guess-letter" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="A" required>
+                    <button type="submit">Guess</button>
+                </form>
+                <noscript><p>Enable JavaScript to play, or open the original Java source below.</p></noscript>
+            </section>
+            <p class="resumeActions">
+                <a class="resumeButton" href="documents/FinalProject.java" target="_blank" rel="noopener" aria-label="OG Java Code (opens in a new tab)">OG Java Code</a>
+            </p>
+            <section class="projectReflection" aria-labelledby="reflection">
+                <h3 id="reflection">Reflection</h3>
+                <p>This project was a ton of fun. I enjoyed making my family members play it, and creating the diabolical narrator. I like that it’s silly and memorable.</p>
+                <p>If I could change something about this one, I’d probably add a secret code. Maybe each round of hangman reveals a new word, and when you put them all together in order and enter them into the program, you get a secret level! I’d also like to mix up the feedback for correct or incorrect guesses.</p>
+                <p>I will definitely be using these skills again when I eventually create my own games. This project really helped me understand nested loops, and the debugging process.</p>
+            </section>
+        </main>
 
         <footer>
             <div class="border">
@@ -55,12 +87,13 @@
                 Jojo's World
             </h3>
             <p>
-                © 2026 Joselina Ferguson
+                &copy; 2026 Joselina
             </p>
         </footer>
 
         
 
         
+        <script src="guessing-game.js" defer></script>
     </body>
 </html>

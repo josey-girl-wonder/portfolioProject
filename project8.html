@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
     <head>
-        <title>Jojo's World | Project 8</title>
+        <title>Jojo's World | Poisoned Bug Juice</title>
         <meta 
             name="viewport" 
             content="width=device-width, initial-scale=1.0">
@@ -31,6 +31,7 @@
     </head>
 
     <body>
+        <a class="skipLink" href="#main-content">Skip to main content</a>
 
         <nav>
             <h1>
@@ -40,10 +41,33 @@
                 <a href="index.html">Home</a>
                 <a href="aboutMe.html">About Me</a>
                 <a href="portfolioPage.html">Portfolio</a>
+                <a href="resume.html">Resume</a>
             </div>
         </nav>
 
-        <h3>Project 8</h3>
+        <main id="main-content" tabindex="-1" class="resumePage infographicPage">
+            <h2 class="resumeTitle">Poisoned Bug Juice</h2>
+            <p>Another project from my computational thinking unit. I used iteration and pattern finding skills to solve this one.</p>
+            <div class="resumeFrame">
+                <img class="resumePreview" src="documents/poisoned-bug-juice-page-1.png"
+                     alt="Page 1: The Poisoned Bug Juice puzzle prompt, credited to Dave Ghidiu">
+                <img class="resumePreview" src="documents/poisoned-bug-juice-page-2.png"
+                     alt="Page 2: Josey's solution starts with smaller examples and finds a doubling pattern"
+                     loading="lazy" style="margin-top: 1rem;">
+                <img class="resumePreview" src="documents/poisoned-bug-juice-page-3.png"
+                     alt="Page 3: Josey scales the pattern to the full puzzle and reflects on decomposition"
+                     loading="lazy" style="margin-top: 1rem;">
+            </div>
+            <p class="resumeActions">
+                <a class="resumeButton" href="documents/poisoned-bug-juice.pdf" target="_blank" rel="noopener"
+                   aria-label="Open PDF: Poisoned Bug Juice (opens in a new tab)">Open PDF</a>
+            </p>
+            <section class="projectReflection" aria-labelledby="reflection">
+                <h3 id="reflection">Reflection</h3>
+                <p>This project taught me how breaking down a problem and testing smaller cases can help you see the big picture. I like that my writing shows how my thinking changed as I went along.</p>
+                <p>Next time, I’d add a diagram or table so that the reader is able to track my thinking a bit better. Pattern recognition is a skill I will be using in the future. It’s also helpful to know that when things seem big or confusing, break it down to something smaller, and see if the logic holds as you work your way back up.</p>
+            </section>
+        </main>
 
         <footer>
             <div class="border">
@@ -55,7 +79,7 @@
                 Jojo's World
             </h3>
             <p>
-                © 2026 Joselina Ferguson
+                &copy; 2026 Joselina
             </p>
         </footer>
 

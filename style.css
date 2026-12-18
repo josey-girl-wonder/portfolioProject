@@ -79,6 +79,8 @@ nav a.active {
 }
 
 nav {
+    isolation: isolate;
+    background: linear-gradient(145deg, #4b064b, #240224);
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -91,19 +93,34 @@ nav {
     overflow: hidden;
 }
 
-nav::before {
+
+/* Use the card velvet at the ends without stretching the glitter. */
+nav::before,
+nav::after {
     content: "";
     position: absolute;
-    background-image: url("images/navBackground.png");
-    inset: 0;
-    background-size: 100% 100%;
-    background-repeat: no-repeat;
-    background-position: center;
-    opacity: 0.5;
+    top: 0;
+    bottom: 0;
+    width: clamp(90px, 24%, 260px);
+    pointer-events: none;
+    background: url("images/card-velvet-glitter.webp") left top / cover no-repeat;
+    opacity: 0.68;
+    mask-image: linear-gradient(to right, #000 30%, transparent 100%);
+}
+
+nav::before {
+    left: 0;
+}
+
+nav::after {
+    right: 0;
+    background-position: right bottom;
+    mask-image: linear-gradient(to left, #000 30%, transparent 100%);
 }
 
 nav > * {
     position: relative;
+    z-index: 1;
 }
 
 nav img {
@@ -222,15 +239,15 @@ FEATURED PROJECT STYLES
     overflow: hidden;
 }
 
-.projectCard::before {
+.projectCard::before,
+.favoritesCard::before {
     content: "";
     position: absolute;
     inset: 0;
-    background-image: url("images/backgroundCard.png");
-    background-size: 100% 100%;
-    background-repeat: no-repeat;
-    background-position: center;
-    opacity: 0.5;
+    background: url("images/card-velvet-glitter.webp") center / 100% 100% no-repeat,
+        linear-gradient(145deg, #4b064b, #240224);
+    opacity: 1;
+    pointer-events: none;
 }
 
 .projectCard > * {
@@ -350,17 +367,6 @@ ABOUT FAVORITE STYLES
     aspect-ratio: 1 / 1;
 }
 
-.favoritesCard::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-image: url("images/backgroundCard.png");
-    background-size: 100% 100%;
-    background-repeat: no-repeat;
-    background-position: center;
-    opacity: 0.5;
-}
-
 .aboutFavorites h2 {
     font-size: 2rem;
     text-align: center;
@@ -424,9 +430,6 @@ MOBILE STYLE EDITS
         gap: 5px;
     }
 
-    nav::before {
-    background-image: url("images/navBackgroundMobile.png");
-    }
 
     .navLinks {
         flex-direction: column;
@@ -442,9 +445,6 @@ MOBILE STYLE EDITS
         gap: 5px;
     }
 
-    nav::before {
-    background-image: url("images/navBackgroundMobile.png");
-    }
 
     .navLinks {
         flex-direction: column;
@@ -495,4 +495,351 @@ MOBILE STYLE EDITS
     }
 
     
+}
+
+/* RESUME PAGE */
+.resumePage {
+    width: min(780px, calc(100% - 2rem));
+    margin: 1.5rem auto 2.5rem;
+}
+.resumeTitle {
+    margin: 0 auto 1.25rem;
+    text-align: center;
+    color: ivory;
+}
+.resumePrivacyNote {
+    margin: 0 auto 1.25rem;
+    color: ivory;
+    text-align: center;
+    text-wrap: balance;
+}
+
+.resumeTitle img {
+    display: block;
+    width: min(100%, 550px);
+    height: auto;
+    margin: 0 auto;
+}
+.resumeFrame {
+    padding: clamp(10px, 3vw, 24px);
+    border: 3px double #f6d488;
+    border-radius: 22px;
+    background: linear-gradient(145deg, #4b064b, #240224);
+    box-shadow: inset 0 0 0 4px #582556, 0 6px 20px #120113;
+}
+.resumeOrnament {
+    display: block;
+    width: min(100%, 520px);
+    height: auto;
+    margin: 0 auto 0.45rem;
+}
+.resumeOrnamentBottom {
+    transform: rotate(180deg);
+    margin: 0.45rem auto 0;
+}
+.resumePreview {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid #f6d488;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+.resumeActions {
+    text-align: center;
+    margin: 1rem 0 0;
+}
+.resumeButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: min(92%, 275px);
+    aspect-ratio: 4 / 1;
+    min-height: 55px;
+    padding: 0 2.5rem;
+    box-sizing: border-box;
+    background: url("images/button1.png") center / 100% 100% no-repeat;
+    color: rgb(36, 2, 36);
+    font: clamp(0.72rem, 3vw, 0.98rem) "Rye", Georgia, serif;
+    text-decoration: none;
+    text-shadow: none;
+}
+.resumeButton:hover, .resumeButton:focus-visible {
+    color: #6d2453;
+    filter: brightness(1.06);
+}
+.resumeButton:focus-visible {
+    outline: 2px solid #ffe4a8;
+    outline-offset: 3px;
+    border-radius: 12px;
+}
+@media (min-width: 651px) and (max-width: 820px) {
+    .navLinks {
+        flex-wrap: wrap;
+        justify-content: flex-end;
+    }
+    .navLinks a {
+        width: 115px;
+    }
+}
+
+/* Resume: plain frame in the site's existing purple, without ornaments. */
+.resumePagePlain .resumeFrame {
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+}
+.resumePagePlain .resumeActions,
+.infographicPage .resumeActions {
+    margin-top: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+.infographicPage .resumeTitle {
+    font-size: clamp(1.65rem, 4vw, 2.65rem);
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+    text-wrap: balance;
+}
+
+.projectReflection {
+    text-shadow: none;
+    margin-top: 2rem;
+    padding: clamp(1rem, 4vw, 2rem);
+    border: 1px solid goldenrod;
+    border-radius: 18px;
+    background: linear-gradient(145deg, #4b064b, #240224);
+}
+.projectReflection p {
+    line-height: 1.65;
+}
+.projectReflection p:empty {
+    display: none;
+}
+.projectCard .projectThumbnail {
+    display: block;
+    width: min(100%, 270px);
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: center top;
+    margin: 0.75rem auto 0.75rem;
+    box-sizing: border-box;
+    border: 1px solid goldenrod;
+    border-radius: 8px;
+}
+
+.javaConsole {
+    margin: 1rem 0 0;
+    padding: 1rem;
+    border: 1px solid goldenrod;
+    border-radius: 8px;
+    background: #240224;
+    color: ivory;
+    font-size: 0.95rem;
+    line-height: 1.55;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    text-shadow: none;
+}
+
+/* Project 2 browser game */
+.guessingGame {
+    text-align: center;
+    text-shadow: none;
+}
+.guessingGame .gameIntro {
+    max-width: 35rem;
+    margin: 0.65rem auto 1.25rem;
+    line-height: 1.5;
+}
+.gameBoard {
+    padding: 0.8rem;
+    border: 1px solid goldenrod;
+    border-radius: 10px;
+    background: #240224;
+}
+.gameBoard p { margin: 0.3rem 0; }
+.gameBoard .gameWord {
+    margin-bottom: 0.65rem;
+    font: clamp(1.15rem, 4vw, 1.8rem) "Rye", Georgia, serif;
+    color: ivory;
+    white-space: pre-wrap;
+}
+.gameControls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin-top: 1rem;
+}
+.gameControls input {
+    width: 4rem;
+    min-height: 44px;
+    box-sizing: border-box;
+    border: 1px solid goldenrod;
+    border-radius: 6px;
+    background: ivory;
+    color: #240224;
+    font: inherit;
+    text-align: center;
+}
+.guessingGame button {
+    min-height: 44px;
+    min-width: 112px;
+    padding: 0.45rem 1.2rem;
+    border: 0;
+    background: url("images/button1.png") center / 100% 100% no-repeat;
+    color: #240224;
+    font: 0.93rem "Rye", Georgia, serif;
+    cursor: pointer;
+}
+.guessingGame button:disabled { opacity: 0.6; cursor: default; }
+.guessingGame :is(button, input):focus-visible {
+    outline: 2px solid ivory;
+    outline-offset: 2px;
+}
+.gameMessage { min-height: 1.5em; }
+.projectCard .javaConsole.projectThumbnail {
+    padding: 0.7rem;
+    font-size: clamp(0.72rem, 2.8vw, 0.94rem);
+    line-height: 1.45;
+    overflow: hidden;
+    align-content: center;
+    text-align: left;
+}
+
+/* Room for the full button artwork and original console dialogue. */
+.guessingGame [hidden] { display: none; }
+.guessingGame button.gameStart {
+    width: min(100%, 214px);
+    min-height: 58px;
+    padding: 0.5rem 2rem;
+    margin-top: 0.85rem;
+    white-space: nowrap;
+    font-size: 0.95rem;
+}
+.guessingGame .gameControls button {
+    min-width: 128px;
+    padding-inline: 1.55rem;
+}
+.guessingGame .gameTranscript {
+    text-align: left;
+    max-height: clamp(15rem, 48vh, 23rem);
+    overflow-y: auto;
+    padding: clamp(0.85rem, 3vw, 1.25rem);
+}
+.gameTranscript pre {
+    margin: 0;
+    color: ivory;
+    font-size: 0.94rem;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.guessingGame .gameChoices {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.55rem;
+    margin-top: 0.85rem;
+}
+.guessingGame .gameChoices[hidden] { display: none; }
+.guessingGame .gameChoices .gameStart {
+    width: min(100%, 170px);
+    min-width: min(100%, 140px);
+    margin-top: 0;
+    padding-inline: 1.25rem;
+}
+
+.projectCard .greenhouseThumbnail {
+    object-fit: contain;
+    object-position: center;
+    padding: 0.25rem;
+    background: white;
+}
+
+
+/* Mad Libs uses the same game frame with room for full words. */
+.madLibsGame .gameControls input {
+    width: min(100%, 17rem);
+    padding-inline: 0.6rem;
+    text-align: left;
+}
+.madLibsGame .gameTranscript .madLibsPrompt:not(:empty) {
+    margin: 0.9rem 0 0;
+    color: #efd18a;
+    font-weight: bold;
+}
+.madLibsError {
+    flex-basis: 100%;
+    color: #efd18a;
+    margin: 0;
+}
+
+/* Terminal text for both Java games, without changing the marquee buttons. */
+.gameTranscript pre,
+.gameTranscript .madLibsPrompt,
+.guessingGame .gameControls input,
+.projectCard .javaConsole.projectThumbnail {
+    font-family: Consolas, "Cascadia Mono", "SFMono-Regular", Menlo, monospace;
+}
+
+/* Keep the skip link out of the layout until reached with the keyboard. */
+.skipLink {
+    position: absolute;
+    inset: 0.75rem auto auto 0.75rem;
+    transform: translateY(-200%);
+    z-index: 100;
+    padding: 0.65rem 0.9rem;
+    border-radius: 4px;
+    background: ivory;
+    color: #240224;
+    font-weight: bold;
+    text-shadow: none;
+}
+.skipLink:focus { transform: none; }
+:where(a, button, input, summary, [tabindex="0"]):focus-visible {
+    outline: 2px solid #fff3d6;
+    outline-offset: 3px;
+    box-shadow: 0 0 0 2px #240224;
+}
+
+
+.projectCard .documentExcerpt {
+    object-fit: contain;
+    object-position: center;
+    background: white;
+}
+
+/* Center just the short project intros, not the reflections. */
+.infographicPage > .resumeTitle + p:not([class]) {
+    text-align: center;
+}
+
+
+/* Keep text-entry fields readable without automatic zoom on phones. */
+@media (max-width: 600px) {
+    .guessingGame .gameControls input {
+        font-size: max(16px, 1rem);
+    }
+}
+
+
+/* Share content rows between the three featured cards on wider screens. */
+@media (min-width: 721px) {
+    .featuredProjects .projectGrid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-rows: repeat(4, auto);
+        row-gap: 0;
+    }
+    .featuredProjects .projectCard {
+        display: grid;
+        grid-row: span 4;
+        grid-template-rows: subgrid;
+        align-items: start;
+    }
+}
+@media (max-width: 720px) {
+    .featuredProjects .projectGrid {
+        grid-auto-rows: auto;
+    }
 }

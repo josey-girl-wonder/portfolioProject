@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
     <head>
-        <title>Jojo's World | Project 3</title>
+        <title>Jojo's World | Mad Libs</title>
         <meta 
             name="viewport" 
             content="width=device-width, initial-scale=1.0">
@@ -31,6 +31,7 @@
     </head>
 
     <body>
+        <a class="skipLink" href="#main-content">Skip to main content</a>
 
         <nav>
             <h1>
@@ -40,10 +41,39 @@
                 <a href="index.html">Home</a>
                 <a href="aboutMe.html">About Me</a>
                 <a href="portfolioPage.html">Portfolio</a>
+                <a href="resume.html">Resume</a>
             </div>
         </nav>
 
-        <h3>Project 3</h3>
+        <main id="main-content" tabindex="-1" class="resumePage infographicPage">
+            <h2 class="resumeTitle">Jojo's Mad Libs</h2>
+            <section class="resumeFrame guessingGame madLibsGame" id="madLibsGame" aria-labelledby="mad-libs-title">
+                <h3 id="mad-libs-title">Play the Browser Version</h3>
+                <p class="gameIntro">This was an extra credit assignment for my first ever coding class. Here is a JavaScript version you can play! Check out the original Java source code below.</p>
+                <div class="gameBoard gameTranscript" role="log" aria-label="Mad Libs game dialogue" tabindex="0">
+                    <pre data-log>Welcome to Jojo's Mad Libs game!
+Together, we will create a silly story.
+Use your imagination and fill in the blanks with the appropriate words.</pre>
+                    <p class="madLibsPrompt" data-prompt></p>
+                </div>
+                <button class="gameStart" type="button" data-start disabled>Start Game</button>
+                <form class="gameControls" hidden>
+                    <label for="mad-libs-answer">Your answer</label>
+                    <input id="mad-libs-answer" type="text" autocomplete="off" maxlength="120">
+                    <button type="submit">Next</button>
+                    <p class="madLibsError" data-error role="alert" hidden></p>
+                </form>
+                <noscript><p>Enable JavaScript to play, or open the original Java source below.</p></noscript>
+            </section>
+            <p class="resumeActions">
+                <a class="resumeButton" href="documents/MadLibs.java" target="_blank" rel="noopener" aria-label="OG Java Code (opens in a new tab)">OG Java Code</a>
+            </p>
+            <section class="projectReflection" aria-labelledby="reflection">
+                <h3 id="reflection">Reflection</h3>
+                <p>I really enjoyed this project! It was optional extra credit, but the premise seemed fun so I had to do it. I learned how to take in input from the user and combine it into a silly story. This was really useful for understanding the Scanner class in Java, and for learning proper formatting. I really liked seeing my family react to and laugh at their Mad Libs stories. I used to be obsessed with Mad Libs as a kid, so making my own is wish fulfillment for sure.</p>
+                <p>If I could change something here, I’d give the player options for a couple different stories that they could play through. I did this at the beginning of the semester, and am already using and will continue to use the coding skills I learned here. Scanner is like second nature now!</p>
+            </section>
+        </main>
 
         <footer>
             <div class="border">
@@ -55,10 +85,11 @@
                 Jojo's World
             </h3>
             <p>
-                © 2026 Joselina Ferguson
+                &copy; 2026 Joselina
             </p>
         </footer>
 
         
+        <script src="mad-libs.js" defer></script>
     </body>
 </html>

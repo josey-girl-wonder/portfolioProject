@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
     <head>
         <title>Jojo's World | Portfolio</title>
         <meta 
@@ -31,6 +31,7 @@
     </head>
 
     <body>
+        <a class="skipLink" href="#main-content">Skip to main content</a>
 
         <nav>
             <h1>
@@ -39,9 +40,12 @@
             <div class="navLinks">
                 <a href="index.html">Home</a>
                 <a href="aboutMe.html">About Me</a>
-                <a class="active" href="portfolioPage.html">Portfolio</a>
+                <a class="active" href="portfolioPage.html" aria-current="page">Portfolio</a>
+                <a href="resume.html">Resume</a>
             </div>
         </nav>
+
+        <main id="main-content" tabindex="-1">
 
         <section class="featuredProjectsPortfolio">
             <h2>
@@ -52,80 +56,80 @@
             <div class="projectGridPortfolio">
                 <div class = "projectCard">
                     <h3>
-                        Project 1 Coming Soon!
+                        Pretty in Pixels
                     </h3>
-                    <p>
-                        This project is a work in progress
-                    </p>
+                    <p>An infographic about how Barbie Fashion Designer changed computing and PC gaming</p>
+                    <img class="projectThumbnail"
+                         src="documents/pretty-in-pixels-infographic.png"
+                         alt="Preview of the Pretty in Pixels infographic" loading="lazy">
                     <a href="project1.html">View Project</a>
                 </div>
                 <div class = "projectCard">
                     <h3>
-                        Project 2 Coming Soon!
+                        Crazy Difficult Guessing Game 3000
                     </h3>
-                    <p>
-                        This project is a work in progress
-                    </p>
+                    <p>Hangman....Java style! (a game about guessing a secret word one letter at a time)</p>
+                    <pre class="javaConsole projectThumbnail" aria-label="Java game preview"><code>Secret word: _ _ A _ _
+Guess a letter: Z
+Incorrect!
+Guesses left: 5
+Guessed: A, Z</code></pre>
                     <a href="project2.html">View Project</a>
                 </div>
                 <div class = "projectCard">
-                    <h3>
-                        Project 3 Coming Soon!
-                    </h3>
-                    <p>
-                        This project is a work in progress
-                    </p>
+                    <h3>Jojo's Mad Libs</h3>
+                    <p>Mad Libs....also Java style! (a game about turning your words into a silly fairy tale)</p>
+                    <pre class="javaConsole projectThumbnail" aria-label="Mad Libs game preview"><code>Once upon a time...
+Princess [celebrity] lived
+in a very [adjective] castle
+in [city]shire.</code></pre>
                     <a href="project3.html">View Project</a>
                 </div>
                 <div class = "projectCard">
                     <h3>
-                        Project 4 Coming Soon!
+                        Messy Problems
                     </h3>
-                    <p>
-                        This project is a work in progress
-                    </p>
+                    <p>Estimating how much oxygen the campus greenhouse produces in a year</p>
+                    <img class="projectThumbnail greenhouseThumbnail"
+                         src="documents/messy-problems-flowchart-preview.png"
+                         alt="Flowchart excerpt comparing published greenhouse dimensions with a campus map estimate"
+                         loading="lazy">
                     <a href="project4.html">View Project</a>
                 </div>
                 <div class = "projectCard">
-                    <h3>
-                        Project 5 Coming Soon!
-                    </h3>
-                    <p>
-                        This project is a work in progress
-                    </p>
+                    <h3>Shopping Cart Redesign</h3>
+                    <p>Rethinking an everyday shopping cart to make it easier to use</p>
+                    <img class="projectThumbnail documentExcerpt" src="documents/shopping-cart-redesign-card.png"
+                         alt="A drawing of the redesigned cart with a red padded child seat and removable tray" loading="lazy">
                     <a href="project5.html">View Project</a>
                 </div>
                 <div class = "projectCard">
-                    <h3>
-                        Project 6 Coming Soon!
-                    </h3>
-                    <p>
-                        This project is a work in progress
-                    </p>
+                    <h3>How to Make a Cup of Hot Ginger Tea</h3>
+                    <p>An illustrated step-by-step guide for my technical writing lab</p>
+                    <img class="projectThumbnail documentExcerpt" src="documents/hot-ginger-tea-card.png"
+                         alt="An excerpt from the ginger tea guide showing the steeping and serving instructions beside kettle and mug illustrations" loading="lazy">
                     <a href="project6.html">View Project</a>
                 </div>
                    <div class = "projectCard">
-                    <h3>
-                        Project 7 Coming Soon!
-                    </h3>
-                    <p>
-                        This project is a work in progress
-                    </p>
+                    <h3>Apply Lipstick: Pseudocode</h3>
+                    <p>Turning a makeup routine into an algorithm and learning the structure of code</p>
+                    <img class="projectThumbnail documentExcerpt" src="documents/apply-lipstick-pseudocode-card.png"
+                         alt="An excerpt showing the optional lip liner decision" loading="lazy">
                     <a href="project7.html">View Project</a>
                 </div>
                    <div class = "projectCard">
-                    <h3>
-                        Project 8 Coming Soon!
-                    </h3>
-                    <p>
-                        This project is a work in progress
-                    </p>
+                    <h3>Poisoned Bug Juice</h3>
+                    <p>Solving a summer camp mystery with computational thinking</p>
+                    <img class="projectThumbnail documentExcerpt" src="documents/poisoned-bug-juice-card.png"
+                         alt="The Poisoned Bug Juice assignment heading and introductory camp mystery" loading="lazy">
                     <a href="project8.html">View Project</a>
                 </div>
             </div>
         </section>
 
          
+
+        </main>
 
         <footer>
             <div class="border">
@@ -137,7 +141,7 @@
                 Jojo's World
             </h3>
             <p>
-                © 2026 Joselina Ferguson
+                &copy; 2026 Joselina
             </p>
         </footer>
         

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
     <head>
-        <title>Jojo's World | Project 7</title>
+        <title>Jojo's World | Apply Lipstick Pseudocode</title>
         <meta 
             name="viewport" 
             content="width=device-width, initial-scale=1.0">
@@ -31,6 +31,7 @@
     </head>
 
     <body>
+        <a class="skipLink" href="#main-content">Skip to main content</a>
 
         <nav>
             <h1>
@@ -40,10 +41,53 @@
                 <a href="index.html">Home</a>
                 <a href="aboutMe.html">About Me</a>
                 <a href="portfolioPage.html">Portfolio</a>
+                <a href="resume.html">Resume</a>
             </div>
         </nav>
 
-        <h3>Project 7</h3>
+        <main id="main-content" tabindex="-1" class="resumePage infographicPage">
+            <h2 class="resumeTitle">Apply Lipstick: Pseudocode</h2>
+            <p>This lab taught me pseudocode, which is actually super useful for understanding how to structure your code before writing it!</p>
+            <div class="resumeFrame">
+                <img class="resumePreview" src="documents/apply-lipstick-pseudocode-preview.png"
+                     alt="Apply Lipstick pseudocode. The steps are also available in the text version below.">
+            </div>
+            <p class="resumeActions">
+                <a class="resumeButton" href="documents/apply-lipstick-pseudocode.pdf" target="_blank" rel="noopener"
+                   aria-label="Open PDF: Apply Lipstick pseudocode (opens in a new tab)">Open PDF</a>
+            </p>
+            <details class="projectReflection">
+                <summary>Read the pseudocode as text</summary>
+                <pre class="javaConsole"><code>START
+    PRINT “Make sure your lips are clean, dry, and moisturized”
+    PRINT “Would you like to use lip liner (yes or no)?”
+    READ useLiner
+
+    IF useLiner = “yes”
+        PRINT “Outline your lips with lip liner.”
+    ELSE
+        PRINT “Okay! Let’s skip the liner.”
+    END IF
+
+    PRINT “Apply lipstick evenly to your lips and check it in the mirror.”
+    PRINT “Is the lipstick evenly applied (yes or no)?”
+    READ evenApplication
+
+    WHILE evenApplication = “no”
+        PRINT “Touch up any uneven areas and check it again.”
+        PRINT “Is the lipstick evenly applied now (yes or no)?”
+        READ evenApplication
+    END WHILE
+
+    PRINT “Your lipstick is finished!”
+END</code></pre>
+            </details>
+            <section class="projectReflection" aria-labelledby="reflection">
+                <h3 id="reflection">Reflection</h3>
+                <p>Pseudocode! I liked this assignment. I wish it was earlier in the semester. It helped me to visualize my code without worrying about syntax. It helps you to see that most things can be broken down into a logical process.</p>
+                <p>If I could change this, I’d make a whole make up routine and add sections for each product. I will definitely be using this in the future to plan out coding projects.</p>
+            </section>
+        </main>
 
         <footer>
             <div class="border">
@@ -55,7 +99,7 @@
                 Jojo's World
             </h3>
             <p>
-                © 2026 Joselina Ferguson
+                &copy; 2026 Joselina
             </p>
         </footer>
 
